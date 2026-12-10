@@ -1,8 +1,9 @@
-const { Router } = require("express");
-const healthRoutes = require("./health.routes");
-const greetingRoutes = require("./greeting.routes");
+import Router from "express";
+import healthRoutes from "./health.routes.js";
+import greetingRoutes from "./greeting.routes.js";
 const router = Router();
 
 router.use("/health", healthRoutes);
 router.use("/hello", greetingRoutes);
-module.exports = router;
+
+export default router;
