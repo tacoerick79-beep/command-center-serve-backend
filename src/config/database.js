@@ -18,6 +18,9 @@ const sequelize = new Sequelize(env.db.name, env.db.user, env.db.password, {
 
 export const connectDB = async () => {
   await sequelize.authenticate();
+  if (env.nodeEnv === "development") {
+    await sequelize.sync();
+  }
   console.log(
     `Conectado a MySQL: ${env.db.name} en ${env.db.host}:${env.db.port}`,
   );
