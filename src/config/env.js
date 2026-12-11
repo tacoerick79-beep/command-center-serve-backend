@@ -7,11 +7,10 @@ const env = {
   port: Number(process.env.PORT),
 };
 
-console.log(Number.isInteger(env.port));
-if (Number.isInteger(env.port) == false) {
+if (Number.isInteger(env.port) === false) {
   throw new Error("Port no valido debido a que esta vacio o letras");
-} else if (env.port > 0 || env.port <= 65535) {
-  throw new Error("Port no valido debido a que esta fuera de rango ");
+} else if (env.port <= 0 && env.port > 65535) {
+  throw new Error("Port no valido debido por que esta fuera de rango ");
 }
 
 export default Object.freeze(env);
