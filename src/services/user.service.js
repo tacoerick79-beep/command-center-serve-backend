@@ -15,4 +15,22 @@ export const userService = {
 
     return await userRepository.create(nuevoDatos);
   },
+
+  async getUsersId(id) {
+    return await userRepository.findId(id);
+  },
+
+  async deleteUser(id) {
+    return await userRepository.delete(id);
+  },
+
+  async updateUser(data, id) {
+    const { name, email } = data;
+
+    const nuevoDatos = {
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+    };
+    return await userRepository.update(nuevoDatos, id);
+  },
 };
